@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Register | SevaSetu AI
+
+    </title>
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Remix Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="/static/register.css">
+
+</head>
+
+<body>
+
+<!-- ===================================================== -->
+<!-- Background -->
+<!-- ===================================================== -->
+
+<div class="background-grid"></div>
+
+<div class="background-blur blur-one"></div>
+
+<div class="background-blur blur-two"></div>
+
+
+
+<!-- ===================================================== -->
+<!-- Main Container -->
+<!-- ===================================================== -->
+
+<div class="register-wrapper">
+
+
+
+    <!-- ================================================= -->
+    <!-- Left Side -->
+    <!-- ================================================= -->
+
+    <div class="register-left">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="ri-government-line"></i>
+
+            </div>
+
+            <div>
+
+                <h1>
+
+                    SevaSetu AI
+
+                </h1>
+
+                <span>
+
+                    Government Scheme Assistant
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <span class="hero-tag">
+
+            Secure • Local AI • Government Verified
+
+        </span>
+
+        <h2>
+
+            Create Your Account
+
+        </h2>
+
+        <p>
+
+            Register to securely access AI-powered Government
+            Scheme information, save your chat history,
+            and receive responses generated from verified
+            Government documents.
+
+        </p>
+
+        <!-- Features -->
+
+        <div class="feature-list">
+
+            <div class="feature-item">
+
+                <i class="ri-check-double-line"></i>
+
+                Verified Government Schemes
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="ri-check-double-line"></i>
+
+                Secure JWT Authentication
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="ri-check-double-line"></i>
+
+                Personal Chat History
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="ri-check-double-line"></i>
+
+                Local AI with Ollama
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="ri-check-double-line"></i>
+
+                ChromaDB Semantic Search
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="ri-check-double-line"></i>
+
+                SQLite User Database
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- Register Card -->
+    <!-- ================================================= -->
+
+    <div class="register-right">
+
+        <div class="register-card">
+
+            <h2>
+
+                Create Account
+
+            </h2>
+
+            <p>
+
+                Join SevaSetu AI in less than a minute.
+
+            </p>
+
+
+
+            <form id="registerForm">
+
+                <!-- Full Name -->
+
+                <div class="input-group">
+
+                    <label>
+
+                        Full Name
+
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="ri-user-3-line"></i>
+
+                        <input
+
+                            type="text"
+
+                            id="fullname"
+
+                            placeholder="Enter your full name"
+
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Email -->
+
+                <div class="input-group">
+
+                    <label>
+
+                        Email Address
+
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="ri-mail-line"></i>
+
+                        <input
+
+                            type="email"
+
+                            id="email"
+
+                            placeholder="Enter your email"
+
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Password -->
+
+                <div class="input-group">
+
+                    <label>
+
+                        Password
+
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="ri-lock-password-line"></i>
+
+                        <input
+
+                            type="password"
+
+                            id="password"
+
+                            placeholder="Create a password"
+
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Confirm Password -->
+
+                <div class="input-group">
+
+                    <label>
+
+                        Confirm Password
+
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="ri-shield-keyhole-line"></i>
+
+                        <input
+
+                            type="password"
+
+                            id="confirmPassword"
+
+                            placeholder="Confirm password"
+
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Terms -->
+
+                <div class="terms">
+
+                    <label>
+
+                        <input
+
+                            type="checkbox"
+
+                            required>
+
+                        I agree to the Terms &
+                        Privacy Policy
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- Register -->
+
+                <button
+
+                    type="submit"
+
+                    class="register-btn">
+
+                    Create Account
+
+                </button>
+
+
+
+                <!-- Divider -->
+
+                <div class="divider">
+
+                    <span>
+
+                        Already have an account?
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- Login -->
+
+                <a
+
+                    href="/login.html"
+
+                    class="login-link">
+
+                    Sign In
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- JavaScript -->
+
+<script src="/static/register.js"></script>
+
+</body>
+
+</html>

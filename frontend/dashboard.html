@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>SevaSetu AI Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Remix Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+
+</head>
+
+<body>
+
+<!-- ========================================================= -->
+<!-- Background -->
+<!-- ========================================================= -->
+
+<div class="background-grid"></div>
+
+<div class="background-blur blur-left"></div>
+
+<div class="background-blur blur-right"></div>
+
+
+
+<!-- ========================================================= -->
+<!-- Main Layout -->
+<!-- ========================================================= -->
+
+<div class="dashboard">
+
+
+
+
+<!-- ========================================================= -->
+<!-- Sidebar -->
+<!-- ========================================================= -->
+
+<aside class="sidebar">
+
+
+
+
+<!-- ========================================================= -->
+<!-- Logo -->
+<!-- ========================================================= -->
+
+<div class="logo-section">
+
+    <div class="logo">
+
+        <i class="ri-government-line"></i>
+
+    </div>
+
+    <div>
+
+        <h2>
+
+            SevaSetu AI
+
+        </h2>
+
+        <span>
+
+            Government Scheme Assistant
+
+        </span>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ========================================================= -->
+<!-- User Card -->
+<!-- ========================================================= -->
+
+<div class="user-card">
+
+    <div class="user-avatar">
+
+        <i class="ri-user-3-line"></i>
+
+    </div>
+
+    <div class="user-info">
+
+        <h3 id="username">
+
+            Welcome
+
+        </h3>
+
+        <p>
+
+            Local AI Enabled
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ========================================================= -->
+<!-- New Chat -->
+<!-- ========================================================= -->
+
+<button
+
+    id="new-chat-btn"
+
+    class="new-chat">
+
+    <i class="ri-add-line"></i>
+
+    New Chat
+
+</button>
+
+
+
+
+<!-- ========================================================= -->
+<!-- Search -->
+<!-- ========================================================= -->
+
+<div class="search-box">
+
+    <i class="ri-search-line"></i>
+
+    <input
+
+        id="search-chat"
+
+        type="text"
+
+        placeholder="Search conversations">
+
+</div>
+
+
+
+
+<!-- ========================================================= -->
+<!-- Sidebar Menu -->
+<!-- ========================================================= -->
+
+<div class="sidebar-menu">
+
+    <div class="menu-title">
+
+        Recent Chats
+
+    </div>
+
+
+
+
+<!-- ========================================================= -->
+<!-- Chat History -->
+<!-- ========================================================= -->
+
+<div
+
+    id="chat-history"
+
+    class="chat-history">
+
+
+
+
+<!-- Filled dynamically -->
+
+
+
+
+</div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- Technology Card -->
+<!-- ========================================================= -->
+
+<div class="tech-card">
+
+    <div class="tech-header">
+
+        <i class="ri-cpu-line"></i>
+
+        <span>
+
+            Technology Stack
+
+        </span>
+
+    </div>
+
+    <div class="tech-badges">
+
+        <span class="badge fastapi">
+
+            ⚡ FastAPI
+
+        </span>
+
+        <span class="badge ollama">
+
+            🧠 Ollama
+
+        </span>
+
+        <span class="badge qwen">
+
+            🤖 Qwen2.5
+
+        </span>
+
+        <span class="badge chroma">
+
+            📚 ChromaDB
+
+        </span>
+
+        <span class="badge mini">
+
+            🔎 MiniLM
+
+        </span>
+
+        <span class="badge sqlite">
+
+            💾 SQLite
+
+        </span>
+
+        <span class="badge rag">
+
+            🔗 RAG Enabled
+
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- System Status -->
+<!-- ========================================================= -->
+
+<div class="system-status">
+
+    <div class="status-item">
+
+        <span class="status-dot online"></span>
+
+        <span>
+
+            Local AI Running
+
+        </span>
+
+    </div>
+
+    <div class="status-item">
+
+        <span class="status-dot online"></span>
+
+        <span>
+
+            Knowledge Base Ready
+
+        </span>
+
+    </div>
+
+    <div class="status-item">
+
+        <span class="status-dot online"></span>
+
+        <span>
+
+            Backend Connected
+
+        </span>
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- Sidebar Navigation -->
+<!-- ========================================================= -->
+
+<div class="sidebar-links">
+
+    <button class="sidebar-link">
+
+        <i class="ri-settings-3-line"></i>
+
+        <span>
+
+            Settings
+
+        </span>
+
+    </button>
+
+    <button class="sidebar-link">
+
+        <i class="ri-question-line"></i>
+
+        <span>
+
+            Help
+
+        </span>
+
+    </button>
+
+
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- Sidebar Footer -->
+<!-- ========================================================= -->
+
+<div class="sidebar-footer">
+
+    <div class="footer-logo">
+
+        <i class="ri-shield-check-line"></i>
+
+        <span>
+
+            SevaSetu AI
+
+        </span>
+
+    </div>
+
+    <p>
+
+        AI-powered Government Scheme Assistant
+
+    </p>
+
+    <small>
+
+        Version 1.0 • Local AI
+
+    </small>
+
+</div>
+
+</aside>
+
+
+
+<!-- ========================================================= -->
+<!-- Main Content Starts -->
+<!-- ========================================================= -->
+
+<main class="main-content">
+
+<!-- ========================================================= -->
+<!-- Header -->
+<!-- ========================================================= -->
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <h1>
+
+            Government Scheme Assistant
+
+        </h1>
+
+        <p>
+
+            AI-powered assistance using Retrieval-Augmented Generation
+
+        </p>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+        <span class="status-badge">
+
+            🟢 Local AI
+
+        </span>
+
+        <span class="status-badge">
+
+            ⚡ FastAPI
+
+        </span>
+
+        <span class="status-badge">
+
+            🤖 Qwen2.5
+
+        </span>
+
+        <span class="status-badge">
+
+            📚 ChromaDB
+
+        </span>
+
+    </div>
+
+</header>
+
+
+
+<!-- ========================================================= -->
+<!-- Chat Area -->
+<!-- ========================================================= -->
+
+<section
+
+    id="chat-container"
+
+    class="chat-container">
+
+
+
+<!-- ========================================================= -->
+<!-- Welcome Screen -->
+<!-- ========================================================= -->
+
+<div
+
+    id="welcome-screen"
+
+    class="welcome-screen">
+
+
+
+<div class="welcome-icon">
+
+    <i class="ri-government-line"></i>
+
+</div>
+
+
+
+<h2>
+
+    Welcome to SevaSetu AI
+
+</h2>
+
+
+
+<p>
+
+    Ask questions about Government schemes and receive
+    verified answers generated using your local
+    Retrieval-Augmented Generation pipeline.
+
+</p>
+
+
+
+<!-- ========================================================= -->
+<!-- Suggestion Cards -->
+<!-- ========================================================= -->
+
+<div class="suggestions-grid">
+
+
+
+<div class="suggestion">
+
+    🌾
+
+    <h3>
+
+        PM Kisan
+
+    </h3>
+
+    <p>
+
+        Who is eligible?
+
+    </p>
+
+</div>
+
+
+
+<div class="suggestion">
+
+    🏥
+
+    <h3>
+
+        Ayushman Bharat
+
+    </h3>
+
+    <p>
+
+        Benefits & Eligibility
+
+    </p>
+
+</div>
+
+
+
+<div class="suggestion">
+
+    🛠️
+
+    <h3>
+
+        PM Vishwakarma
+
+    </h3>
+
+    <p>
+
+        Required Documents
+
+    </p>
+
+</div>
+
+
+
+<div class="suggestion">
+
+    🎓
+
+    <h3>
+
+        Scholarships
+
+    </h3>
+
+    <p>
+
+        Student Schemes
+
+    </p>
+
+</div>
+
+
+
+<div class="suggestion">
+
+    🏠
+
+    <h3>
+
+        PM Awas Yojana
+
+    </h3>
+
+    <p>
+
+        Housing Assistance
+
+    </p>
+
+</div>
+
+
+
+<div class="suggestion">
+
+    🚀
+
+    <h3>
+
+        Startup India
+
+    </h3>
+
+    <p>
+
+        Startup Benefits
+
+    </p>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- Information Cards -->
+<!-- ========================================================= -->
+
+<div class="info-grid">
+
+
+
+<div class="info-card">
+
+    <i class="ri-file-search-line"></i>
+
+    <h4>
+
+        Verified Sources
+
+    </h4>
+
+    <p>
+
+        Every answer includes references
+        from official Government documents.
+
+    </p>
+
+</div>
+
+
+
+<div class="info-card">
+
+    <i class="ri-cpu-line"></i>
+
+    <h4>
+
+        Local AI
+
+    </h4>
+
+    <p>
+
+        Powered completely by
+        Ollama and Qwen2.5.
+
+    </p>
+
+</div>
+
+
+
+<div class="info-card">
+
+    <i class="ri-database-2-line"></i>
+
+    <h4>
+
+        RAG Pipeline
+
+    </h4>
+
+    <p>
+
+        ChromaDB retrieves
+        relevant Government PDFs.
+
+    </p>
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- Typing Indicator -->
+<!-- ========================================================= -->
+
+<div
+
+    id="typing-indicator"
+
+    class="typing-indicator hidden">
+
+
+
+<div class="typing-avatar">
+
+    🤖
+
+</div>
+
+
+
+<div class="typing-box">
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+<!-- ========================================================= -->
+<!-- Chat Input Area -->
+<!-- ========================================================= -->
+
+<div class="chat-input-container">
+
+    <div class="chat-input-box">
+
+        <!-- Attachment -->
+
+        <button
+            class="input-action"
+            title="Upload PDF">
+
+            <i class="ri-attachment-2"></i>
+
+        </button>
+
+
+
+        <!-- Input -->
+
+        <textarea
+
+            id="question"
+
+            rows="1"
+
+            placeholder="Ask about PM Kisan, Ayushman Bharat, PM Vishwakarma, Scholarships...">
+
+        </textarea>
+
+
+
+        <!-- Voice -->
+
+        <button
+            class="input-action"
+            title="Voice Input">
+
+            <i class="ri-mic-line"></i>
+
+        </button>
+
+
+
+        <!-- Send -->
+
+        <button
+
+            id="send-btn"
+
+            class="send-btn"
+
+            title="Send">
+
+            <i class="ri-send-plane-fill"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- Footer -->
+
+    <div class="input-footer">
+
+        <div class="footer-left">
+
+            <span>
+
+                ⚡ FastAPI
+
+            </span>
+
+            <span>
+
+                🤖 Ollama
+
+            </span>
+
+            <span>
+
+                📚 ChromaDB
+
+            </span>
+
+            <span>
+
+                💾 SQLite
+
+            </span>
+
+            <span>
+
+                🔗 RAG Pipeline
+
+            </span>
+
+        </div>
+
+        <div class="footer-right">
+
+            AI responses are generated using official Government documents.
+
+        </div>
+
+    </div>
+
+</div>
+
+<button
+
+    id="logout-btn"
+
+    class="sidebar-link logout">
+
+    <i class="ri-logout-box-r-line"></i>
+
+    <span>
+
+        Logout
+
+    </span>
+
+</button>
+
+</main>
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- Loading Overlay -->
+<!-- ========================================================= -->
+
+<div
+
+    id="loading-overlay"
+
+    class="loading-overlay hidden">
+
+    <div class="loader-card">
+
+        <div class="spinner"></div>
+
+        <h3>
+
+            SevaSetu AI
+
+        </h3>
+
+        <p>
+
+            Loading AI Assistant...
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- Toast -->
+<!-- ========================================================= -->
+
+<div
+
+    id="toast"
+
+    class="toast">
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- Scripts -->
+<!-- ========================================================= -->
+
+<script src="/static/dashboard.js"></script>
+
+</body>
+
+</html>
