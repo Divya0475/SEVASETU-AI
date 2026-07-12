@@ -1,9 +1,3 @@
-import re
-from html import unescape
-from urllib.parse import quote, urlparse
-
-import requests
-
 from backend.embeddings.embedding_model import EmbeddingModel
 from backend.database.chroma_store import ChromaStore
 from backend.llm.ollama_client import OllamaClient
@@ -19,35 +13,165 @@ class RAGService:
         self.vector_db = ChromaStore()
         self.llm = OllamaClient()
 
+        # Official Government Scheme Websites
+        self.official_websites = {
+            "pm kisan": {
+                "title": "PM-KISAN Official Website",
+                "link": "https://pmkisan.gov.in/"
+            },
+            "pradhan mantri kisan": {
+                "title": "PM-KISAN Official Website",
+                "link": "https://pmkisan.gov.in/"
+            },
+            "ayushman bharat": {
+                "title": "Ayushman Bharat Official Website",
+                "link": "https://beneficiary.nha.gov.in/"
+            },
+            "pm vishwakarma": {
+                "title": "PM Vishwakarma Official Website",
+                "link": "https://pmvishwakarma.gov.in/"
+            },
+            "vishwakarma": {
+                "title": "PM Vishwakarma Official Website",
+                "link": "https://pmvishwakarma.gov.in/"
+            },
+            "pm awas": {
+                "title": "PM Awas Yojana Official Website",
+                "link": "https://pmaymis.gov.in/"
+            },
+            "awas yojana": {
+                "title": "PM Awas Yojana Official Website",
+                "link": "https://pmaymis.gov.in/"
+            },
+            "startup india": {
+                "title": "Startup India Official Website",
+                "link": "https://www.startupindia.gov.in/"
+            },
+            "digital india": {
+                "title": "Digital India Official Website",
+                "link": "https://www.digitalindia.gov.in/"
+            },
+            "skill india": {
+                "title": "Skill India Official Website",
+                "link": "https://www.skillindia.gov.in/"
+            },
+            "pm mudra": {
+                "title": "MUDRA Official Website",
+                "link": "https://www.mudra.org.in/"
+            },
+            "mudra": {
+                "title": "MUDRA Official Website",
+                "link": "https://www.mudra.org.in/"
+            }
+        }
+
         print("\nRAG Ready.\n")
+
+
+    # ==========================================================
+    # DOMAIN VALIDATION
+    # ==========================================================
+
+    def is_government_question(self, question):
+        """
+        Check whether the question belongs to the
+        Government Scheme domain.
+        """
+
+        keywords = [
+            "scheme",
+            "government",
+            "yojana",
+            "pm kisan",
+            "kisan",
+            "farmer",
+            "agriculture",
+            "scholarship",
+            "student scheme",
+            "education scheme",
+            "loan scheme",
+            "mudra",
+            "subsidy",
+            "ayushman",
+            "beneficiary",
+            "eligibility",
+            "eligible",
+            "apply",
+            "application",
+            "documents required",
+            "housing scheme",
+            "awas",
+            "vishwakarma",
+            "startup india",
+            "skill india",
+            "digital india",
+            "pension",
+            "ration",
+            "welfare",
+            "benefits",
+            "government program",
+            "government programme"
+        ]
+
+        question = question.lower().strip()
+
+        return any(
+            keyword in question
+            for keyword in keywords
+        )
+
+
+    # ==========================================================
+    # RETRIEVE DOCUMENTS
+    # ==========================================================
 
     def retrieve(self, question):
         """
-        Retrieve the most relevant chunks from ChromaDB.
+        Retrieve relevant document chunks from ChromaDB.
         """
 
-        query_embedding = self.embedding_model.generate_embedding(
-            question
+        query_embedding = (
+            self.embedding_model.generate_embedding(
+                question
+            )
         )
 
-        results = self.vector_db.search(query_embedding)
+        results = self.vector_db.search(
+            query_embedding
+        )
 
         return results
 
+
+    # ==========================================================
+    # BUILD CONTEXT
+    # ==========================================================
+
     def build_context(self, results):
         """
-        Build context for the LLM and prepare unique sources.
+        Build LLM context and prepare unique PDF sources.
         """
 
-        documents = results.get("documents", [[]])[0]
-        metadata = results.get("metadatas", [[]])[0]
+        documents = results.get(
+            "documents",
+            [[]]
+        )[0]
+
+        metadata = results.get(
+            "metadatas",
+            [[]]
+        )[0]
 
         context = ""
 
         sources = []
+
         seen_sources = set()
 
-        for doc, meta in zip(documents, metadata):
+        for doc, meta in zip(
+            documents,
+            metadata
+        ):
 
             context += f"""
 ==================================================
@@ -71,187 +195,347 @@ Page     : {meta.get('page', 'Unknown')}
 
                 sources.append(
                     {
-                        "scheme": meta.get("scheme", "Unknown"),
-                        "file": meta.get("filename", "Unknown"),
-                        "page": meta.get("page", "Unknown"),
-                        "source_type": "pdf"
+                        "scheme": meta.get(
+                            "scheme",
+                            "Unknown"
+                        ),
+                        "file": meta.get(
+                            "filename",
+                            "Unknown"
+                        ),
+                        "page": meta.get(
+                            "page",
+                            None
+                        ),
+                        "source_type": "pdf",
+                        "title": None,
+                        "link": None
                     }
                 )
 
         return context, sources
 
-    def search_web(self, question, limit=3):
+
+    # ==========================================================
+    # GET OFFICIAL WEBSITE
+    # ==========================================================
+
+    def get_official_website(
+        self,
+        question,
+        sources
+    ):
         """
-        Search the web for supplementary answers when the local PDFs do not contain enough information.
+        Find the official Government Scheme website
+        using the question and retrieved source metadata.
         """
 
-        try:
-            query = quote(question)
-            url = f"https://duckduckgo.com/html/?q={query}"
-            response = requests.get(
-                url,
-                headers={"User-Agent": "Mozilla/5.0"},
-                timeout=15
-            )
+        searchable_text = question.lower()
 
-            if response.status_code != 200:
-                return []
+        for source in sources:
 
-            html = response.text
-            matches = re.findall(
-                r'<a[^>]+class="[^"]*result__a[^"]*"[^>]+href="(.*?)"[^>]*>(.*?)</a>',
-                html,
-                flags=re.IGNORECASE | re.DOTALL
-            )
+            searchable_text += " "
 
-            results = []
-            seen = set()
-
-            for href, title in matches:
-                clean_title = unescape(re.sub(r'<.*?>', '', title)).strip()
-                raw_href = href.strip()
-
-                if not clean_title or not raw_href or raw_href.startswith("javascript"):
-                    continue
-
-                if raw_href.startswith("//"):
-                    final_url = f"https:{raw_href}"
-                elif raw_href.startswith("http"):
-                    final_url = raw_href
-                else:
-                    final_url = raw_href
-
-                parsed = urlparse(final_url)
-                if not parsed.scheme or not parsed.netloc:
-                    continue
-
-                if final_url in seen:
-                    continue
-
-                seen.add(final_url)
-                results.append(
-                    {
-                        "title": clean_title or "External source",
-                        "link": final_url,
-                        "source_type": "web"
-                    }
+            searchable_text += str(
+                source.get(
+                    "scheme",
+                    ""
                 )
+            ).lower()
 
-                if len(results) >= limit:
-                    break
+            searchable_text += " "
 
-            return results
+            searchable_text += str(
+                source.get(
+                    "file",
+                    ""
+                )
+            ).lower()
 
-        except Exception as exc:
-            print(f"Web search failed: {exc}")
-            return []
+        for scheme_name, website_data in (
+            self.official_websites.items()
+        ):
 
-    def ask(self, question):
+            if scheme_name in searchable_text:
+
+                return {
+                    "scheme": None,
+                    "file": None,
+                    "page": None,
+                    "source_type": "web",
+                    "title": website_data["title"],
+                    "link": website_data["link"]
+                }
+
+        return None
+
+
+    # ==========================================================
+    # OUTSIDE DOMAIN RESPONSE
+    # ==========================================================
+
+    def outside_scope_response(
+        self,
+        question
+    ):
         """
-        Complete RAG pipeline with PDF-first retrieval and external fallback when needed.
+        Response for irrelevant questions.
         """
-
-        results = self.retrieve(question)
-
-        local_documents = results.get("documents", [[]])[0]
-
-        if local_documents:
-            context, sources = self.build_context(results)
-
-            answer = self.llm.generate(
-                context=context,
-                question=question
-            )
-
-            if "couldn't find" in answer.lower() or "not present in the context" in answer.lower():
-                external_links = self.search_web(question)
-                if external_links:
-                    return {
-                        "question": question,
-                        "answer": (
-                            "I could not confirm this from the uploaded PDFs alone. "
-                            "I checked trusted external sources and included the most relevant links below."
-                        ),
-                        "sources": sources,
-                        "mode": "web",
-                        "external_links": external_links
-                    }
-
-            return {
-                "question": question,
-                "answer": answer,
-                "sources": sources,
-                "mode": "pdf",
-                "external_links": []
-            }
-
-        external_links = self.search_web(question)
-
-        if external_links:
-            return {
-                "question": question,
-                "answer": (
-                    "I could not find a strong match in the uploaded PDFs. "
-                    "I searched external sources and included the most relevant links below."
-                ),
-                "sources": [],
-                "mode": "web",
-                "external_links": external_links
-            }
 
         return {
             "question": question,
-            "answer": "I couldn't find this information in the uploaded government documents or in the web sources I checked.",
+            "answer": (
+                "I can only assist with Government Schemes "
+                "and welfare programs. Please ask a question "
+                "related to scheme eligibility, benefits, "
+                "required documents, or application procedures."
+            ),
+            "sources": [],
+            "mode": "restricted",
+            "external_links": []
+        }
+
+
+    # ==========================================================
+    # NOT FOUND RESPONSE
+    # ==========================================================
+
+    def not_found_response(
+        self,
+        question
+    ):
+        """
+        Response when no scheme documents are available.
+        """
+
+        return {
+            "question": question,
+            "answer": (
+                "I couldn't find this information in the "
+                "uploaded Government Scheme documents."
+            ),
             "sources": [],
             "mode": "none",
             "external_links": []
         }
 
 
+    # ==========================================================
+    # MAIN RAG PIPELINE
+    # ==========================================================
+
+    def ask(self, question):
+        """
+        Complete SevaSetu AI RAG pipeline.
+        """
+
+        # ------------------------------------------------------
+        # STEP 1 - Validate Question
+        # ------------------------------------------------------
+
+        if not question or not question.strip():
+
+            return self.not_found_response(
+                question
+            )
+
+
+        # ------------------------------------------------------
+        # STEP 2 - Domain Validation
+        # ------------------------------------------------------
+
+        if not self.is_government_question(
+            question
+        ):
+
+            return self.outside_scope_response(
+                question
+            )
+
+
+        # ------------------------------------------------------
+        # STEP 3 - Retrieve Documents
+        # ------------------------------------------------------
+
+        results = self.retrieve(
+            question
+        )
+
+        documents = results.get(
+            "documents",
+            [[]]
+        )[0]
+
+        if not documents:
+
+            return self.not_found_response(
+                question
+            )
+
+
+        # ------------------------------------------------------
+        # STEP 4 - Build Context
+        # ------------------------------------------------------
+
+        context, sources = (
+            self.build_context(
+                results
+            )
+        )
+
+
+        # ------------------------------------------------------
+        # STEP 5 - Generate Answer
+        # ------------------------------------------------------
+
+        try:
+
+            answer = self.llm.generate(
+                context=context,
+                question=question
+            )
+
+        except Exception as exc:
+
+            print(
+                f"LLM generation failed: {exc}"
+            )
+
+            return self.not_found_response(
+                question
+            )
+
+
+        if not answer:
+
+            return self.not_found_response(
+                question
+            )
+
+
+        # ------------------------------------------------------
+        # STEP 6 - Official Government Website
+        # ------------------------------------------------------
+
+        official_link = (
+            self.get_official_website(
+                question,
+                sources
+            )
+        )
+
+        external_links = []
+
+        if official_link:
+
+            external_links.append(
+                official_link
+            )
+
+
+        # ------------------------------------------------------
+        # STEP 7 - Final Response
+        # ------------------------------------------------------
+
+        return {
+            "question": question,
+            "answer": answer,
+            "sources": sources,
+            "mode": "pdf",
+            "external_links": external_links
+        }
+
+
+# ==========================================================
+# TERMINAL TEST
+# ==========================================================
+
 if __name__ == "__main__":
 
     rag = RAGService()
 
     print("=" * 70)
-    print("Government Scheme Assistant")
+
+    print(
+        "SevaSetu AI - Government Scheme Assistant"
+    )
+
     print("=" * 70)
 
     while True:
 
         print()
 
-        question = input("Ask (type exit to quit): ").strip()
+        question = input(
+            "Ask (type exit to quit): "
+        ).strip()
 
         if question.lower() == "exit":
+
             break
 
         if not question:
+
             continue
 
-        response = rag.ask(question)
+        response = rag.ask(
+            question
+        )
 
         print()
+
         print("=" * 70)
         print("ANSWER")
         print("=" * 70)
 
-        print(response["answer"])
+        print(
+            response["answer"]
+        )
 
         print()
+
         print("=" * 70)
-        print("SOURCES")
+        print("PDF SOURCES")
         print("=" * 70)
 
         if not response["sources"]:
 
-            print("No sources found.")
+            print(
+                "No PDF sources found."
+            )
 
         else:
 
             for source in response["sources"]:
 
                 print(
-                    f"{source['scheme']} | "
-                    f"{source['file']} | "
-                    f"Page {source['page']}"
+                    f"{source.get('scheme')} | "
+                    f"{source.get('file')} | "
+                    f"Page {source.get('page')}"
+                )
+
+        print()
+
+        print("=" * 70)
+        print("OFFICIAL LINKS")
+        print("=" * 70)
+
+        external_links = response.get(
+            "external_links",
+            []
+        )
+
+        if not external_links:
+
+            print(
+                "No official links found."
+            )
+
+        else:
+
+            for link in external_links:
+
+                print(
+                    f"{link.get('title')} : "
+                    f"{link.get('link')}"
                 )
